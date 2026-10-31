@@ -1,4 +1,4 @@
-import api from "@/utils/axios"
+import api from "@/service/axios"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export const useAddReview = () => {

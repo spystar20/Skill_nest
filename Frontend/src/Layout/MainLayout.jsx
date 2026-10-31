@@ -1,5 +1,5 @@
-import Footer from '@/Components/Footer'
-import Navbar from '@/Components/Navbar'
+import Footer from '@/Components/common/Footer'
+import Navbar from '@/Components/common/Navbar'
 import React from 'react'
 import { Outlet } from 'react-router-dom'
 

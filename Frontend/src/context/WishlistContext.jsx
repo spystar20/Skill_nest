@@ -1,4 +1,4 @@
-import { useFetchWishlist } from "@/hooks/CoursesHooks/wishlist/useWishlist";
+import { useFetchWishlist } from "@/features/wishlist/hooks/useWishlist";
 import {  createContext, useContext } from "react";
 
 const WishlistContext = createContext()

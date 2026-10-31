@@ -1,5 +1,5 @@
 import React from 'react'
-import Loader from './Loader'
+import Loader from '../Components/common/Loader'
 
 const Dataset = ({loading,error,children}) => {
     if(loading){

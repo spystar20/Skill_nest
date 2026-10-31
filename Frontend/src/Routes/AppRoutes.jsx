@@ -5,36 +5,36 @@ import { Route, Routes } from 'react-router-dom'
 import { lazy } from 'react'
 const Home = lazy(() => import('@/Pages/Home/Home'))
 const About = lazy(() => import('@/Pages/About'))
-const Courses = lazy(() => import('@/Pages/Courses'))
-const CourseDetails = lazy(() => import('@/Pages/CourseDetails'))
-const CoursePlayer = lazy(() => import('@/Pages/CoursePlayer'))
-const Login = lazy(() => import('@/AuthPages/Login'))
-const SignUp = lazy(() => import('@/AuthPages/SignUp'))
-const Otp = lazy(() => import('@/AuthPages/Otp'))
-const VerifyEmail = lazy(() => import('@/AuthPages/VerifyEmail'))
+const Courses = lazy(() => import('@/features/courses/pages/Courses'))
+const CourseDetails = lazy(() => import('@/features/courses/pages/CourseDetails'))
+const CoursePlayer = lazy(() => import('@/features/courses/pages/CoursePlayer'))
+const Login = lazy(() => import('@/features/auth/pages/Login'))
+const SignUp = lazy(() => import('@/features/auth/pages/SignUp'))
+const Otp = lazy(() => import('@/features/auth/pages/Otp'))
+const VerifyEmail = lazy(() => import('@/features/auth/pages/VerifyEmail'))
 const AuthLayout = lazy(() => import('@/Layout/AuthLayout'))
-const PendingEmailVerification = lazy(() => import('@/AuthPages/PendingEmailVerification'))
-const ForgotPassword = lazy(() => import('@/AuthPages/ForgotPassword'))
-const ResetPassword = lazy(() => import('@/AuthPages/ResetPassword'))
-const Profile = lazy(() => import('@/Dashboard Pages/Profile/Profile'))
+const PendingEmailVerification = lazy(() => import('@/features/auth/pages/PendingEmailVerification'))
+const ForgotPassword = lazy(() => import('@/features/auth/pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('@/features/auth/pages/ResetPassword'))
+const Profile = lazy(() => import('@/features/dashboard/pages/Profile'))
 import DashboardLayout from '@/Layout/DashboardLayout'
-const Security = lazy(() => import('@/Dashboard Pages/Security'))
-const BecomeTeacher = lazy(() => import('@/AuthPages/BecomeTeacher'))
-const Teach = lazy(() => import('@/Pages/Teach/Teach'))
-const MyCourse = lazy(() => import('@/Dashboard Pages/Teaching/MyCourse'))
-const AddCourse = lazy(() => import('@/Dashboard Pages/Teaching/CourseCreation/AddCourse'))
-const CourseBuilder = lazy(() => import('@/Dashboard Pages/Teaching/CourseCreation/CourseBuilder'))
-const LessonEditor = lazy(() => import('@/Dashboard Pages/Teaching/CourseCreation/LessonEditor'))
-import Loader from '@/utils/Loader'
-import EnrolledCourses from '@/Dashboard Pages/user/EnrolledCourses'
+const Security = lazy(() => import('@/features/dashboard/pages/Security'))
+const BecomeTeacher = lazy(() => import('@/features/teacher/pages/BecomeTeacher'))
+const Teach = lazy(() => import('@/features/teacher/pages/Teach'))
+const MyCourse = lazy(() => import('@/features/dashboard/components/teacher/MyCourse'))
+const AddCourse = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/AddCourse'))
+const CourseBuilder = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/CourseBuilder'))
+const LessonEditor = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/LessonEditor'))
+import Loader from '@/Components/common/Loader'
+import EnrolledCourses from '@/features/dashboard/components/student/EnrolledCourses'
 import Certificate from '@/Components/Courses/Certificate'
 import CertificatesShowcase from '@/Dashboard Pages/user/CertificatesShowcase'
-import Cart from '@/Pages/EcommercePages/Cart'
-import Wishlist from '@/Dashboard Pages/Wishlist/Wishlist'
-import Dashboard from '@/Dashboard Pages/Dashboard/Dashboard'
-import TeacherDashboard from '@/Dashboard Pages/Teaching/TeacherDashboard/TeacherDashboard'
-import TeacherAnalytics from '@/Dashboard Pages/Teaching/Analytics/TeacherAnalytics'
-import InstructorStudents from '@/Dashboard Pages/Teaching/InstructorStudents/InstructorStudents'
+import Cart from '@/features/cart/pages/Cart'
+import Wishlist from '@/features/wishlist/pages/Wishlist'
+import Dashboard from '@/features/dashboard/pages/Dashboard'
+import TeacherDashboard from '@/features/dashboard/components/teacher/TeacherDashboard/TeacherDashboard'
+import TeacherAnalytics from '@/features/dashboard/components/teacher/Analytics/TeacherAnalytics'
+import InstructorStudents from '@/features/teacher/InstructorStudents/InstructorStudents'
 
 const AppRoutes = () => {
   return (

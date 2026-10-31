@@ -1,5 +1,5 @@
 import { fetchCertificateById, fetchCertificates, fetchEnrolledCourseById, fetchEnrolledCourses, fetchFilteredEnrolledCourses, getDownloadedCertificate } from "@/hooks/EnrollmentHooks/EnrollmentApi";
-import api from "@/utils/axios";
+import api from "@/service/axios";
 import {  useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Variable } from "lucide-react";
 

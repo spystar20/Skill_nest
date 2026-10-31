@@ -1,4 +1,4 @@
-import api from "@/utils/axios"
+import api from "@/service/axios"
 
 export const fetchEnrolledCourses = async()=>{
     const res = await api.get(`/course/enrolled`)

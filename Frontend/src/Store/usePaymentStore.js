@@ -1,5 +1,5 @@
 import { useAuth } from "@/context/AuthContext"
-import api from "@/utils/axios"
+import api from "@/service/axios"
 import { create } from "zustand"
 
 

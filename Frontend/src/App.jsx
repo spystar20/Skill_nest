@@ -2,7 +2,7 @@ import React from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { Toaster } from 'sonner';
 import AppRoutes from './Routes/AppRoutes'
-import ScrollToTop from './utils/ScrollToTop';
+import ScrollToTop from './Components/common/ScrollToTop';
 
 const App = () => {
   return (

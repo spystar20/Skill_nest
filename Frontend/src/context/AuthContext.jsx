@@ -1,4 +1,4 @@
-import api from "@/utils/axios";
+import api from "@/service/axios";
 import {  createContext, useContext, useEffect, useState } from "react";
 
 

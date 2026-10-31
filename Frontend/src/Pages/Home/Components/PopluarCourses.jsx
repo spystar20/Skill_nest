@@ -2,7 +2,7 @@
 import AutoScroll from 'embla-carousel-auto-scroll'
 import useEmblaCarousel from 'embla-carousel-react'
 import React, { useCallback, useEffect, useState } from 'react'
-import featureCourses from '@/data/course'
+import featureCourses from '@/features/teacher/data/course'
 import ProjectCard from '@/Pages/Course/ProjectCard'
 
 const PopluarCourses = () => {
