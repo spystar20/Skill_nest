@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { FaSearch, FaSortAlphaDownAlt } from "react-icons/fa";
 import { IoFilterSharp } from "react-icons/io5";
-import ProjectCard from '@/Pages/Course/ProjectCard';
+import ProjectCard from '@/Components/common/ProjectCard';
 
 import FilterComponent from '@/utils/FilterComponent';
 import { Slider } from '@mui/material';

@@ -16,7 +16,7 @@ import CourseInstructor from '../components/CourseDetails/CourseInstructor';
 import CourseReviews from '../components/CourseDetails/CourseReviews';
 import HeroSection from '../components/CourseDetails/HeroSection';
 import RelatedCourses from '../components/CourseDetails/RelatedCourses';
-import CourseCurriculum from '@/Components/Courses/curriculum/CourseCurriculum';
+import CourseCurriculum from '@/features/courses/components/curriculum/CourseCurriculum';
 import CourseCard from '../components/CourseDetails/CourseCard';
 
 const CourseDetails = () => {

@@ -1,6 +1,6 @@
 
 import { useAuth } from '@/context/AuthContext'
-import { useEnrolledCourses, useFilteredEnrolledCourses } from '@/hooks/EnrollmentHooks/useEnrolledCourses'
+import { useEnrolledCourses, useFilteredEnrolledCourses } from '@/features/enrollment/hooks/useEnrolledCourses'
 import Dataset from '@/utils/Dataset'
 import EnrolledCourseCard from '@/features/enrollment/component/EnrolledCourseCard'
 import EnrollFilterPill from '@/features/enrollment/component/EnrollFilterPill'

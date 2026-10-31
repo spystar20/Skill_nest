@@ -5,7 +5,7 @@ import { FaDownload } from 'react-icons/fa'
 import {
   useDownloadCertificate,
   useEnrolledCertificate
-} from '@/hooks/EnrollmentHooks/useEnrolledCourses'
+} from '@/features/enrollment/hooks/useEnrolledCourses'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'

@@ -1,4 +1,4 @@
-import ProjectCard from '@/Pages/Course/ProjectCard'
+import ProjectCard from '@/Components/common/ProjectCard'
 import React from 'react'
 import { Link } from 'react-router-dom'
 

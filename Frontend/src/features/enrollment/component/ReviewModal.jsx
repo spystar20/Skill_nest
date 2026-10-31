@@ -1,4 +1,4 @@
-import { useAddReview, useEditReview } from "@/hooks/EnrollmentHooks/review/useReview";
+import { useAddReview, useEditReview } from "@/hooks/useReview";
 import React, { useState } from "react";
 import { FaStar, FaTimes } from "react-icons/fa";
 import { toast } from "sonner";

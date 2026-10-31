@@ -3,10 +3,10 @@ import { FaCheckCircle, FaPlayCircle } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ReviewModal from "./ReviewModal";
 import { FaStar } from "react-icons/fa";
-import { useDeleteReview } from "@/hooks/EnrollmentHooks/review/useReview";
+import { useDeleteReview } from "@/hooks/useReview";
 import { toast } from "sonner";
 import DashboardPageHeader from "@/features/dashboard/components/shared/DashboardPageHeader";
-import { useFilteredEnrolledCourses } from "@/hooks/EnrollmentHooks/useEnrolledCourses";
+import { useFilteredEnrolledCourses } from "@/features/enrollment/hooks/useEnrolledCourses";
 
 const EnrolledCourseCard = ({ enrollmentId, className, reviewData, course, showReviewUi }) => {
   console.log(reviewData,"rev")

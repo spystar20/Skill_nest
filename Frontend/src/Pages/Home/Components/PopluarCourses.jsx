@@ -3,7 +3,7 @@ import AutoScroll from 'embla-carousel-auto-scroll'
 import useEmblaCarousel from 'embla-carousel-react'
 import React, { useCallback, useEffect, useState } from 'react'
 import featureCourses from '@/features/teacher/data/course'
-import ProjectCard from '@/Pages/Course/ProjectCard'
+import ProjectCard from '@/Components/common/ProjectCard'
 
 const PopluarCourses = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel(

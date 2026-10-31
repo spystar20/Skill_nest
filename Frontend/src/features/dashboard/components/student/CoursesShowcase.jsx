@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import ProjectCard from '@/Pages/Course/ProjectCard'
+import ProjectCard from '@/Components/common/ProjectCard'
 import EnrolledCourseCard from '@/features/enrollment/component/EnrolledCourseCard'
 
 const CoursesShowcase = ({courses,title,desc,link,enrollmentId}) => {

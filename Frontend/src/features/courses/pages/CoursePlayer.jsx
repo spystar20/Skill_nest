@@ -7,7 +7,7 @@ import { FiExternalLink } from "react-icons/fi";
 import Quill from 'quill'
 import "quill/dist/quill.snow.css"; // Quill's default styling
 import { resourceIcons } from '@/utils/ResourceIcon'
-import { updateLessonProgress, useCertificateByEnrollment, useEnrolledCourseById, useUpdateLastWatched } from '@/hooks/EnrollmentHooks/useEnrolledCourses'
+import { updateLessonProgress, useCertificateByEnrollment, useEnrolledCourseById, useUpdateLastWatched } from '@/features/enrollment/hooks/useEnrolledCourses'
 import Dataset from '@/utils/Dataset'
 import { useEnrolledCurriculum } from '@/features/courses/hooks/useCourse'
 import { useMarkLessonComplete } from '@/features/courses/hooks/courseMutation'

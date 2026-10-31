@@ -6,7 +6,7 @@ import { GrCertificate } from "react-icons/gr"
 import { PiStudentFill } from "react-icons/pi"
 import { FaChalkboardTeacher } from "react-icons/fa"
 import { featureCourses } from '../../Courses/featuredCourse'
-import ProjectCard from '@/Pages/Course/ProjectCard'
+import ProjectCard from '@/Components/common/ProjectCard'
 import { Link } from 'react-router-dom'
 import Testimonials from './Components/Testimonials'
 import FeaturedTeacher from './Components/FeaturedTeacher'

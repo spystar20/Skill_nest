@@ -3,7 +3,7 @@ import { FaHeart } from "react-icons/fa"
 import { MdOutlineFavoriteBorder } from "react-icons/md"
 
 import { useFetchWishlist } from "@/features/wishlist/hooks/useWishlist"
-import ProjectCard from "@/Pages/Course/ProjectCard"
+import ProjectCard from "@/Components/common/ProjectCard"
 import DashboardPageHeader from "../../dashboard/components/shared/DashboardPageHeader"
 
 const Wishlist = () => {
