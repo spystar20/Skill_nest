@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React  from 'react'
 import signupImg from '../assets/signup.png'
 import { toast } from 'sonner'
 import { Link, useNavigate } from 'react-router-dom'

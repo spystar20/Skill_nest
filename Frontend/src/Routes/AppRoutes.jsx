@@ -28,7 +28,6 @@ const LessonEditor = lazy(() => import('@/features/dashboard/components/teacher/
 import Loader from '@/Components/common/Loader'
 import EnrolledCourses from '@/features/dashboard/components/student/EnrolledCourses'
 import Certificate from '@/Components/Courses/Certificate'
-import CertificatesShowcase from '@/Dashboard Pages/user/CertificatesShowcase'
 import Cart from '@/features/cart/pages/Cart'
 import Wishlist from '@/features/wishlist/pages/Wishlist'
 import Dashboard from '@/features/dashboard/pages/Dashboard'
@@ -70,7 +69,6 @@ const AppRoutes = () => {
           <Route path='/dashboard/teacher/my-courses' element={<MyCourse />} />
           <Route path='/dashboard/student/wishlist' element={<Wishlist/>}/>
           <Route path='/dashboard/student/my-courses' element={<EnrolledCourses/>}/> 
-          <Route path='/dashboard/student/certificate' element={<CertificatesShowcase/>}/>
           <Route path='/security' element={<Security />} />
          <Route path='/courses/:course_name/:enrollmentId/learn' element={<CoursePlayer />} />
  <Route path='/instructor/dashboard' element={<TeacherDashboard/>}/>
