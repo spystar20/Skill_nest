@@ -66,46 +66,49 @@ export const Login = asyncHandler(async (req, res) => {
 
 })
 
-export const me =asyncHandler( async (req, res) => {
-      
-   
-      const { accessToken, refreshToken } = req.cookies
-                 if (accessToken) {
-         try {
-            const payload = verifyAccessToken(accessToken)
+export const me = asyncHandler(async(req,res)=>{
+   const {accessToken,refreshToken}=req.cookies
 
-            const existingUser = await user.findById(payload.UserID)
-const Teacher = await TeacherSchema.findOne({
-  user: existingUser._id
-})
-            return res.json({ existingUser ,Teacher})
-
-         } catch (err) {
-            return res.status(401).json({message:'access token expired'})
-         }
-      }
-     
-      let payload
-      try {
-   payload = verifyRefreshToken(refreshToken)
-} catch (err) {
-   return res.status(401).json({
-      message: "invalid or expired refresh token"
-   })
+if (!accessToken && !refreshToken) {
+  return res.status(200).json({
+    isAuthenticated: false,
+    message: "User is not logged in"
+  });
 }
-
-      const sessionDoc = await session.findById(payload.sessionID)
-   
-      if (!sessionDoc|| sessionDoc.refreshToken !== refreshToken) {
-         return res.status(403).json({ message: "authentication failed" })
+   if(accessToken){
+      try{
+const payload = verifyAccessToken(accessToken)
+const existingUser = await user.findById(payload.UserID)
+if(!existingUser){
+   return res.status(404).json({message:'user not found'})
+}
+const teacher = await TeacherSchema.findOne({user:existingUser._id})
+return res.json({existingUser,Teacher:teacher})
+      }catch(err){
+  // Access token expired or invalid.
+  // Continue to refresh token verification.
       }
-
-      const existingUser = await user.findById(payload.UserID)
-      const newAccessToken = createAccessToken({ UserID: payload.UserID })
-      res.cookie("accessToken", newAccessToken, getaccessCookieOptions())
-
-return res.json({accessToken:newAccessToken,existingUser})   
-
+   }
+   let payload
+   try{
+  payload = verifyRefreshToken(refreshToken)
+   }catch(err){
+return res.status(401).json({message:'Invalid or expired refresh Token'})
+   }
+   const sessionDoc = await session.findById(payload.sessionID)
+   if(!sessionDoc|| sessionDoc.refreshToken !== refreshToken){
+    return res.status(401).json({ message: "Authentication failed" });
+   }
+   const existingUser = await user.findById(payload.UserID)
+   if(!existingUser){
+      return res.status(404).json({message:'user not found'})
+   }
+   const newAccessToken = createAccessToken({
+      UserID:existingUser._id,isEmailVerified:existingUser.isEmailVerified
+   })
+   res.cookie('accessToken',newAccessToken,getaccessCookieOptions())
+   const teacher = await TeacherSchema.findOne({user:existingUser._id})
+   return res.json({existingUser,Teacher:teacher})
 })
 
 export const logout = asyncHandler( async (req, res) => {

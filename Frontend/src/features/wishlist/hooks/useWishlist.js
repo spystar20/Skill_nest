@@ -1,11 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchWishlistCourses } from "../api/wishlistApi";
 import api from "@/service/axios";
-
-export const useFetchWishlist = ()=>useQuery({
+import { useAuth } from "@/context/AuthContext";
+export const useFetchWishlist = ()=>{
+      const {user} = useAuth()
+  return  useQuery({
     queryKey:['wishlist-courses'],
-    queryFn:()=>fetchWishlistCourses()
-})
+    queryFn:()=>fetchWishlistCourses(),
+    enabled:!!user
+})}
 export const useAddWishlist = ()=>{
     const queryClient = useQueryClient()
     return useMutation({
