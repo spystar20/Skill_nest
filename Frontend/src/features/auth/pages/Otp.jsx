@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import otpImage from '../assets/graphic.png'
+import otpImage from '../../../assets/graphic.png'
 import {
   InputOTP,
   InputOTPGroup,
@@ -51,7 +51,8 @@ const Otp = () => {
         </InputOTPGroup>
       </InputOTP>
   <div className='py-3 mt-3 md:my-4 w-full flex items-center'>
-       <button onClick={handleVerify} className='w-full transition-all bg-gradient-to-tr from-[#95b1ee] to-[#728ccd] font-body  cursor-pointer text-white rounded-xl py-2.5 px-5 text-lg box capitalize font-medium hover:scale-95'>Verify </button>
+       <button onClick={handleVerify}   disabled={otp.length !== 6}
+ className='w-full transition-all bg-gradient-to-tr from-[#95b1ee] to-[#728ccd] font-body  cursor-pointer text-white rounded-xl py-2.5 px-5 text-lg box capitalize font-medium hover:scale-95'>Verify </button>
   </div>
   </div>
 </div> 

@@ -10,13 +10,14 @@ import AuthButton from '../components/AuthButton'
 import AuthHeader from '../components/AuthHeader'
 import AuthVisualPanel from '../components/AuthVisualPanel'
 import SocialAuth from '../components/SocialAuth'
+import Loader from '@/Components/common/Loader'
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [rememberme, setRememberMe] = useState(false)
   const navigate = useNavigate()
   const {setUser } = useAuth()
-  const {mutate:login}=useLogin()
+  const {mutate:login,isPending}=useLogin()
  const handleLogin = async (e) => {
     e.preventDefault()
     login({
@@ -37,7 +38,10 @@ const Login = () => {
     }
   )
   }
+
   return (
+  <>
+  {isPending && <Loader/>}
 
     <div className=' min-h-screen w-full bg-black px-4 py-6 md:py-32 md:px-12 box-border'>
       <div className='bg-white/85 grid-col-1 md:grid grid-cols-2 p-6 md:p-6 rounded-2xl'>
@@ -96,7 +100,7 @@ const Login = () => {
                 </label>
             
                 <div className='py-3'>
-                <AuthButton>Log In</AuthButton>
+                <AuthButton disabled={isPending}> {isPending ? 'Logging in...' : 'Log In'}</AuthButton>
                 </div>
 
               </form>
@@ -113,6 +117,8 @@ const Login = () => {
     </div>
    <Link to="/"><div className='text-white flex gap-4 items-center justify-center mt-3'>Back to Home <FaAngleRight/></div></Link> 
     </div >
+      </>
+
   )
 }
 

@@ -17,10 +17,13 @@ export const useAddCartItem = ()=>{
        }
     })
 }
-export const usefetchCartItems = ()=>useQuery({
+export const usefetchCartItems = ()=>{
+    const {user}=useAuth()
+ return   useQuery({
     queryKey:['cartItems'],
-    queryFn:()=>fetchCart()
-})
+    queryFn:()=>fetchCart(),
+    enabled:!!user
+})}
 export const useRemoveCartItem = ()=>{
     const queryClient =  useQueryClient()
     return useMutation({

@@ -34,7 +34,8 @@ import Dashboard from '@/features/dashboard/pages/Dashboard'
 import TeacherDashboard from '@/features/dashboard/components/teacher/TeacherDashboard/TeacherDashboard'
 import TeacherAnalytics from '@/features/dashboard/components/teacher/Analytics/TeacherAnalytics'
 import InstructorStudents from '@/features/teacher/InstructorStudents/InstructorStudents'
-
+const NotFound = lazy(()=>import('@/Components/common/NotFound'))
+const Forbidden = lazy(()=>import('@/Components/common/Forbidden'))
 const AppRoutes = () => {
   return (
     <Suspense fallback={<Loader />}>
@@ -75,7 +76,8 @@ const AppRoutes = () => {
 <Route path='/instructor/analytics' element={<TeacherAnalytics/>}/>
 <Route path='/instructor/students' element={<InstructorStudents/>}/>
         </Route>
-      </Routes>
+<Route path='/403' element={<Forbidden />} />
+<Route path='*' element={<NotFound />} />      </Routes>
     </Suspense>
 
   )

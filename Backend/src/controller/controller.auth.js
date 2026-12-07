@@ -83,22 +83,39 @@ if(!existingUser){
    return res.status(404).json({message:'user not found'})
 }
 const teacher = await TeacherSchema.findOne({user:existingUser._id})
-return res.json({existingUser,Teacher:teacher})
-      }catch(err){
+
+      return res.status(200).json({
+        isAuthenticated: true,
+        existingUser,
+        Teacher: teacher
+      });      }catch(err){
   // Access token expired or invalid.
   // Continue to refresh token verification.
       }
    }
+   if (!refreshToken) {
+  res.clearCookie('accessToken', getaccessCookieOptions());
+
+  return res.status(200).json({
+    isAuthenticated: false,
+    message: 'User is not logged in'
+  });
+}
    let payload
    try{
+
   payload = verifyRefreshToken(refreshToken)
    }catch(err){
-return res.status(401).json({message:'Invalid or expired refresh Token'})
+
+      res.clearCookie('accessToken',getaccessCookieOptions())
+      res.clearCookie('refreshToken',getrefreshCookieOptions())
+      return res.status(200).json({isAuthenticated:false,message:'user is not logged in'})
    }
    const sessionDoc = await session.findById(payload.sessionID)
-   if(!sessionDoc|| sessionDoc.refreshToken !== refreshToken){
-    return res.status(401).json({ message: "Authentication failed" });
-   }
+   if(!sessionDoc|| sessionDoc.refreshToken !== refreshToken||sessionDoc.expiresAt <= new Date()){
+    res.clearCookie('accessToken',getaccessCookieOptions())
+      res.clearCookie('refreshToken',getrefreshCookieOptions())
+      return res.status(200).json({isAuthenticated:false,message:'user is not logged in'})   }
    const existingUser = await user.findById(payload.UserID)
    if(!existingUser){
       return res.status(404).json({message:'user not found'})
@@ -108,7 +125,9 @@ return res.status(401).json({message:'Invalid or expired refresh Token'})
    })
    res.cookie('accessToken',newAccessToken,getaccessCookieOptions())
    const teacher = await TeacherSchema.findOne({user:existingUser._id})
-   return res.json({existingUser,Teacher:teacher})
+   return res.status(200).json({  isAuthenticated: true,
+    existingUser,
+    Teacher: teacher})
 })
 
 export const logout = asyncHandler( async (req, res) => {

@@ -5,16 +5,25 @@ import { PiBookDuotone } from "react-icons/pi";
 import CartCourseCard from "../components/CartCourseCard";
 import { useCartCheckout, usefetchCartItems, useRemoveCartItem } from "@/features/cart/hooks/useCart";
 import { MdOutlineShoppingCart } from "react-icons/md";
+import Loader from '@/Components/common/Loader'
 import { toast } from "sonner";
 const Cart = () => {
-  const {data:cartData}=usefetchCartItems()
-const {mutate:checkout}=useCartCheckout()
+const {
+  data: cartData,
+  isLoading: isCartLoading
+} = usefetchCartItems()
+
+const {
+  mutate: checkout,
+  isPending: isCheckoutPending
+} = useCartCheckout()
   const cartItems = cartData?.addedCourses
   const subtotal = cartItems?.reduce((acc,curr)=>acc+curr.price,0) || 0
   const discount = 0
 const total = subtotal-discount
 
   return (
+    <> {isCartLoading && <Loader />}
     <div className="min-h-screen bg-page px-4 pb-20 pt-32 md:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
 
@@ -61,7 +70,7 @@ const total = subtotal-discount
               {/* COURSE LIST */}
               <div className="flex flex-col gap-5">
                 {cartItems?.map((course) => (
-            <CartCourseCard course={course} />
+            <CartCourseCard key={course._id} course={course} />
                 ))}
               </div>
 
@@ -122,9 +131,13 @@ const total = subtotal-discount
                 </div>
 
                 {/* CHECKOUT */}
-                <button onClick={()=>checkout()} className="mt-7 w-full cursor-pointer rounded-full bg-accent py-3.5 font-heading text-base font-medium text-white shadow-md transition-all duration-300 hover:scale-[0.98] hover:bg-primary-light">
-                  Proceed to Checkout
-                </button>
+             <button
+  onClick={() => checkout()}
+  disabled={isCheckoutPending}
+  className="mt-7 w-full cursor-pointer rounded-full bg-accent py-3.5 font-heading text-base font-medium text-white shadow-md transition-all duration-300 hover:scale-[0.98] hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {isCheckoutPending ? 'Processing...' : 'Proceed to Checkout'}
+</button>
 
                 {/* SECURITY */}
                 <div className="mt-6 flex items-start gap-3 rounded-2xl bg-page p-4">
@@ -221,6 +234,7 @@ const total = subtotal-discount
         )}
       </div>
     </div>
+    </>
   );
 };
 

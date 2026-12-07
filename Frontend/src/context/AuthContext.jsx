@@ -26,7 +26,7 @@ useEffect(()=>{
     checkauth()
 },[])
     return(
-<AuthContext.Provider value={{user,setUser,setAuthLoading}}>
+<AuthContext.Provider value={{user,setUser,authLoading,setAuthLoading}}>
     {children}
 </AuthContext.Provider>
     )

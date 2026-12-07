@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { usecreateTeacherProfile } from '@/features/auth/hooks/authHooks'
-
+import Loader from '@/Components/common/Loader'
 import StepProgress from '@/features/teacher/components/becomeTeacher/StepProgress'
 import BackgroundStep from '@/features/teacher/components/becomeTeacher/BackgroundStep'
 import ExpertiseStep from '@/features/teacher/components/becomeTeacher/ExpertiseStep'
@@ -14,7 +14,7 @@ const BecomeTeacher = () => {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
 
-  const { mutate: createProfile } = usecreateTeacherProfile()
+  const { mutate: createProfile,isPending } = usecreateTeacherProfile()
 
   const [formData, setFormData] = useState({
     title: '',
@@ -41,6 +41,9 @@ const BecomeTeacher = () => {
   }
 
   return (
+    <>
+        {isPending && <Loader />}
+
     <div className="min-h-screen w-full bg-page px-4 py-10 pt-28 md:py-32 md:px-8 flex items-center justify-center">
       <div className="w-full max-w-2xl overflow-visible rounded-2xl border border-border bg-card shadow-sm">
 
@@ -75,6 +78,7 @@ const BecomeTeacher = () => {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

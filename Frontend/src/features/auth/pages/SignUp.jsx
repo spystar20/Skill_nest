@@ -9,13 +9,13 @@ import AuthButton from '../components/AuthButton'
 import AuthHeader from '../components/AuthHeader'
 import AuthVisualPanel from '../components/AuthVisualPanel'
 import SocialAuth from '../components/SocialAuth'
-
+import Loader from '@/Components/common/Loader'
 const SignUp = () => {
   const [firstName, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const { mutate: signUp } = useSignUp()
-  const navigate = useNavigate()
+const { mutate: signUp, isPending } = useSignUp() 
+ const navigate = useNavigate()
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!firstName || !email || !password) {
@@ -33,7 +33,11 @@ const SignUp = () => {
       }
     })
   }
+ 
   return (
+    <>
+        {isPending && <Loader />}
+
     <div className='w-full min-h-screen flex flex-col justify-center items-center  bg-black px-4 py-6 md:p-12 box-border'>
       <div className=' mx-auto bg-white/85  grid grid-col-1 md:grid-cols-2 p-6 rounded-2xl'>
         <AuthVisualPanel
@@ -82,8 +86,9 @@ const SignUp = () => {
                     autoComplete="new-password"
                   />
                   <div className='py-3'>
-                 <AuthButton>
-  Create Account
+                 
+<AuthButton disabled={isPending}>
+  {isPending ? 'Creating Account...' : 'Create Account'}
 </AuthButton>
                   </div>
                 </form>
@@ -105,7 +110,7 @@ const SignUp = () => {
       <Link to="/"><div className='text-white flex gap-4 items-center justify-center mt-3'>Back to Home <FaAngleRight /></div></Link>
 
     </div>
-
+</>
   )
 }
 

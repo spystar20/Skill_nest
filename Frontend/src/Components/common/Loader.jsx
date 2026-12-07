@@ -1,9 +1,10 @@
+
 import React from 'react'
 import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 
-const Loader = () => {
+const Loader = ({ className = '' }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-sm">
+    <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-sm ${className}`}>
       <DotLottieReact
         src="https://lottie.host/046631cc-60a2-4062-9afc-09086332dfca/OrYkh7COcP.lottie"
         loop

@@ -115,6 +115,9 @@ export const fetchCartItems = asyncHandler(async(req,res)=>{
 // cart checkout payment flow
  export const cartOrder = asyncHandler(async(req,res)=>{
     const userId = req.user.UserID
+    if(!userId){
+        return res.status(200).json({message:'Please log in to fill cart '})
+    }
     const userCart = await CartModel.findOne({userId:userId})
     if(!userCart){
         return res.status(404).json({message:'cart not found'})
