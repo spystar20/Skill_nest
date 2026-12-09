@@ -147,8 +147,10 @@ export const getSection =asyncHandler( async (req, res) => {
 // for not enrolled students
 export const getCourseCurriculum=asyncHandler(async(req,res)=>{
    const {courseId}=req.params
+   const userId = req.user.UserID
+   const existingUser = await userModel.findById(userId)
    const section = await Section.find({course:courseId}).sort({order:1}).lean()
-   if(!section.length ){
+   if(!section.length && existingUser.role==='student'  ){
       return res.status(404).json({message:'section not found'})
    }
 const SectionWithLesson =await Promise.all(section.map(async(section)=>{
@@ -165,8 +167,8 @@ export const getEnrolledCurriculum = asyncHandler(async(req,res)=>{
    const userId = req.user.UserID
    const {enrollmentId}=req.params
 const enrollment = await Enrollment.findOne({userId:userId,_id:enrollmentId})
-
-if(!enrollment){
+const user = await userModel.findById(userId)
+if(!enrollment && user.role !== 'teacher'){
    return res.status(403).json({message:'please enroll in the course'})
 } 
 const courseId = enrollment.courseId
@@ -245,6 +247,7 @@ return res.status(200).json({lessons})
 
 export const getLessonById = asyncHandler( async(req,res)=>{
    const user = req.user.UserID
+   const existingUser = await userModel.findById(user)
 const {lessonId} = req.params
 const lesson = await Lesson.findById(lessonId)
     if (!lesson) {
@@ -266,7 +269,7 @@ const lesson = await Lesson.findById(lessonId)
         })
     }
 
-    if(user.role === "teacher" && user.toString() === course.instructor.toString()){
+    if(existingUser.role === "teacher" && user.toString() === course.instructor.toString()){
    return res.status(200).json({lesson})
 
   }
