@@ -23,7 +23,7 @@ const BecomeTeacher = lazy(() => import('@/features/teacher/pages/BecomeTeacher'
 const Teach = lazy(() => import('@/features/teacher/pages/Teach'))
 const MyCourse = lazy(() => import('@/features/dashboard/components/teacher/MyCourse'))
 const AddCourse = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/AddCourse'))
-const CourseBuilder = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/CourseBuilder'))
+const CourseBuilder = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/courseBuilder/page/CourseBuilder'))
 const LessonEditor = lazy(() => import('@/features/dashboard/components/teacher/CourseCreation/LessonEditor'))
 import Loader from '@/Components/common/Loader'
 import EnrolledCourses from '@/features/dashboard/components/student/EnrolledCourses'
