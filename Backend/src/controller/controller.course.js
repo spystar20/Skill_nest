@@ -52,7 +52,19 @@ export const CreateCoursse = asyncHandler( async (req, res) => {
       return res.status(200).json({ message: "course is created", newCourse })
   
 })
+export const updateCourse = asyncHandler(async(req,res)=>{
 
+   const {title, desc, priceType, price, category, difficulty}=req.body
+   const courseId =req.query
+   const userId =  req.user.UserID
+const existingCourse = await Course.findOne(courseId)
+if(!existingCourse){
+   return res.status(404).json({message:'course not found'})
+}
+   if (title){
+
+   }
+})
 export const DeleteCourse =asyncHandler( async(req,res)=>{
    
 const {courseId}= req.params
