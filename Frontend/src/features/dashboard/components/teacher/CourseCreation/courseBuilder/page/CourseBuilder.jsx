@@ -26,6 +26,7 @@ import Header from '../components/Header'
 import AddSectionForm from '../components/AddSectionForm'
 
 import SectionItem from '../components/SectionItem'
+import Curriculum from '../components/Curriculum'
 
 const CourseBuilder = () => {
   const { courseId } = useParams()
@@ -272,81 +273,54 @@ const CourseBuilder = () => {
 
         {/* Right */}
         <div className="col-span-9">
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-
-            {/* Curriculum Header */}
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h2 className="text-2xl font-semibold">
-                  Curriculum
-                </h2>
-
-                <p className="text-sm text-neutral-500 mt-1">
-                  Organize your course into sections and lessons
-                </p>
-              </div>
-
-              <button
-                onClick={handleToggleSection}
-                disabled={isCreatingSection}
-                className="bg-black text-white px-4 py-2 rounded-lg hover:bg-neutral-800 transition disabled:opacity-60"
-              >
-                + Add Section
-              </button>
-            </div>
-
-            {/* Add Section Form */}
-            {addsection && (
-              <AddSectionForm title={title} setTitle={setTitle} onSave={handleSection} isLoading={isCreatingSection} />
-            )}
-
-            {/* Section Loading */}
-            {sectionLoading ? (
-              <div className="flex justify-center py-12">
-                <SmallLoader size={24} />
-              </div>
-            ) : sectionError ? (
-              <p className="text-center text-red-500 py-8">
-                Unable to load sections. Please try again.
-              </p>
-            ) : sections.length === 0 ? (
-
-              /* Empty State */
-              <div className="border-2 border-dashed rounded-xl p-12 text-center">
-                <h3 className="text-xl font-semibold">
-                  Start Building Your Course
-                </h3>
-
-                <p className="text-neutral-500 mt-2">
-                  Create your first section and begin adding lessons.
-                </p>
-
-                <button
-                  onClick={handleToggleSection}
-                  className="mt-5 bg-black text-white px-4 py-2 rounded-lg"
-                >
-                  Add First Section
-                </button>
-              </div>
-
-            ) : (
-
-              /* Sections */
-              <div className="space-y-3">
-
-                {sections.map((section) => (
-<SectionItem key={section._id}  section={section} expandedSection={expandedSection} editingSection={editingSection} title={title} setTitle={setTitle}onToggle={handleExpandedSection}onStartEdit={(section) => {setEditingSection(section._id)
+          <Curriculum
+  sections={sections}
+  sectionLoading={sectionLoading}
+  sectionError={sectionError}
+  addsection={addsection}
+  title={title}
+  setTitle={setTitle}
+  onToggleAddSection={handleToggleSection}
+  onAddSection={handleSection}
+  isCreatingSection={isCreatingSection}
+  sectionProps={{
+    expandedSection,
+    editingSection,
+    title,
+    setTitle,
+    onToggle: handleExpandedSection,
+    onStartEdit: (section) => {
+      setEditingSection(section._id)
       setTitle(section.title)
-    }} onCancelEdit={() => {setEditingSection(null) 
-      setTitle('') }} onEdit={editSection} onDelete={handleDelete} isEditingSection={isEditingSection} isDeletingSection={isDeletingSection}
-  deletingSectionId={deletingSectionId} lessonArr={lessonArr} lessonLoading={lessonLoading} lessonError={lessonError} deletingLessonId={deletingLessonId} onDeleteLesson={(lessonId) => deleteLesson(section._id, lessonId)}  onOpenLesson={(item) => { navigate(`/courseBuilder/${courseId}/section/${section._id}/lesson/${item._id}`) }} activeSection={activeSection} lesson={lesson} setLesson={setLesson}onAddLesson={handleLesson} isCreatingLesson={isCreatingLesson} onToggleAddLesson={(sectionId) => { setActiveSection(activeSection === sectionId ? null : sectionId)
-     setLesson('')
-    }} />
-                ))}
-
-              </div>
-            )}
-          </div>
+    },
+    onCancelEdit: () => {
+      setEditingSection(null)
+      setTitle('')
+    },
+    onEdit: editSection,
+    onDelete: handleDelete,
+    isEditingSection,
+    isDeletingSection,
+    deletingSectionId,
+    lessonArr,
+    lessonLoading,
+    lessonError,
+    deletingLessonId,
+    onDeleteLesson: (lessonId, sectionId) => deleteLesson(sectionId, lessonId),
+    onOpenLesson: (item, sectionId) => {
+      navigate(`/courseBuilder/${courseId}/section/${sectionId}/lesson/${item._id}`)
+    },
+    activeSection,
+    lesson,
+    setLesson,
+    onAddLesson: handleLesson,
+    isCreatingLesson,
+    onToggleAddLesson: (sectionId) => {
+      setActiveSection(activeSection === sectionId ? null : sectionId)
+      setLesson('')
+    }
+  }}
+/>
         </div>
       </div>
     </div>

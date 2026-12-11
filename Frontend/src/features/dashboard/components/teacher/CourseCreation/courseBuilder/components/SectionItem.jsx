@@ -154,8 +154,8 @@ const SectionItem = ({
                 isLoading={lessonLoading}
                 isError={lessonError}
                 deletingLessonId={deletingLessonId}
-                onDelete={onDeleteLesson}
-                onOpenLesson={onOpenLesson}
+              onDelete={(lessonId) => onDeleteLesson(lessonId, section._id)}
+onOpenLesson={(item) => onOpenLesson(item, section._id)}
               />
             )}
           </div>
