@@ -11,6 +11,7 @@ import { useEditLesson } from '@/features/courses/hooks/courseMutation'
 const LessonEditor = () => { 
   const {user} = useAuth()
   const {courseId,sectionId,lessonId} = useParams()
+  console.log(courseId)
     const [active,setActive] = useState("lesson info")
     const [description,setDescription] = useState('')
     const {isLoading,isError,data}=useLessonById(lessonId)

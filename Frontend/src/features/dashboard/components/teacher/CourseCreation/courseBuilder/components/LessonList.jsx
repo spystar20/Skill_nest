@@ -19,10 +19,10 @@ const LessonList = ({
     return <p className="ml-8 mt-3 text-red-500">Failed to load lessons.</p>
   }
 
-  if (!lessons.length) {
+  if (!lessons?.length) {
     return <p className="ml-8 mt-3 text-gray-500">No lessons added yet.</p>
   }
-
+console.log(lessons)
   return (
     <div className="ml-8 mt-3 space-y-2">
       {lessons.map((item) => (
@@ -34,7 +34,7 @@ const LessonList = ({
             onClick={() => onOpenLesson(item)}
             className="text-left flex-1 text-gray-700 hover:text-black"
           >
-            {item.title}
+            {item.lesson}
           </button>
 
           <button

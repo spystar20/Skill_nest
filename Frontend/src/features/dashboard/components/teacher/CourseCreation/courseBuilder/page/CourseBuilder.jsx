@@ -1,9 +1,6 @@
 
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ImBin, ImSpinner8 } from 'react-icons/im'
-import { MdPlayArrow } from 'react-icons/md'
-import { PiPencil } from 'react-icons/pi'
 import { toast } from 'sonner'
 
 import {
@@ -27,12 +24,13 @@ import EditableProjectCard from '../components/EditableProjectCard'
 import { useAuth } from '@/context/AuthContext'
 import Header from '../components/Header'
 import AddSectionForm from '../components/AddSectionForm'
-import AddLessonForm from '../components/AddLessonForm'
+
+import SectionItem from '../components/SectionItem'
 
 const CourseBuilder = () => {
   const { courseId } = useParams()
   const navigate = useNavigate()
-const {user}=useAuth()
+  const { user } = useAuth()
   // Form states
   const [title, setTitle] = useState('')
   const [lesson, setLesson] = useState('')
@@ -259,8 +257,8 @@ const {user}=useAuth()
     <div className="min-h-screen bg-neutral-100 px-10 py-8">
 
       {/* Header */}
-   
-      <Header title={course?.title} isPublishing={isPublishing} handleStatus={handleStatus}/>
+
+      <Header title={course?.title} isPublishing={isPublishing} handleStatus={handleStatus} />
 
       {/* Main Layout */}
       <div className="grid grid-cols-12 gap-6">
@@ -299,7 +297,7 @@ const {user}=useAuth()
 
             {/* Add Section Form */}
             {addsection && (
-             <AddSectionForm title={title} setTitle={setTitle} onSave={handleSection} isLoading={isCreatingSection}/>
+              <AddSectionForm title={title} setTitle={setTitle} onSave={handleSection} isLoading={isCreatingSection} />
             )}
 
             {/* Section Loading */}
@@ -337,196 +335,13 @@ const {user}=useAuth()
               <div className="space-y-3">
 
                 {sections.map((section) => (
-                  <div
-                    key={section._id}
-                    className="border border-neutral-200 rounded-xl overflow-hidden bg-white"
-                  >
-
-                    {/* Section Header */}
-                    <div
-                      onClick={() => handleExpandedSection(section._id)}
-                      className="flex justify-between items-center px-4 py-4 cursor-pointer hover:bg-neutral-50 transition"
-                    >
-                      <div className="flex items-center gap-2">
-
-                        <MdPlayArrow
-                          className={`text-xl transition-transform duration-300 ${
-                            expandedSection === section._id
-                              ? 'rotate-90'
-                              : ''
-                          }`}
-                        />
-
-                        {editingSection === section._id ? (
-                          <div
-                            className="flex items-center gap-2"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <input
-                              value={title}
-                              onChange={(e) => setTitle(e.target.value)}
-                              className="border rounded-lg px-3 py-1 text-sm outline-none"
-                              autoFocus
-                              disabled={isEditingSection}
-                            />
-
-                            <button
-                              onClick={() => editSection(section._id)}
-                              disabled={isEditingSection || !title.trim()}
-                              className="bg-black text-white px-3 py-1 rounded-lg text-sm flex items-center gap-2 disabled:opacity-60"
-                            >
-                              {isEditingSection ? (
-                                <>
-                                  <SmallLoader size={13} />
-                                  Saving
-                                </>
-                              ) : (
-                                'Save'
-                              )}
-                            </button>
-
-                            <button
-                              onClick={() => {
-                                setEditingSection(null)
-                                setTitle('')
-                              }}
-                              disabled={isEditingSection}
-                              className="border px-3 py-1 rounded-lg text-sm"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
-                          <h3 className="font-semibold text-lg capitalize">
-                            {section.title}
-                          </h3>
-                        )}
-
-                      </div>
-
-                      {/* Section Actions */}
-                      <span
-                        className="flex gap-1"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <span
-                          onClick={() => {
-                            if (isEditingSection || isDeletingSection) return
-
-                            setEditingSection(section._id)
-                            setTitle(section.title)
-                          }}
-                          className="bg-neutral-800 hover:scale-110 duration-200 ease-in transition-all p-1 border border-neutral-700 rounded-full text-white/80 flex items-center justify-center text-sm cursor-pointer"
-                        >
-                          <PiPencil />
-                        </span>
-
-                        <span
-                          onClick={() => {
-                            if (isDeletingSection) return
-                            handleDelete(section._id)
-                          }}
-                          className="bg-neutral-800 hover:scale-110 duration-200 ease-in transition-all border border-neutral-700 p-1 rounded-full text-white/80 flex items-center justify-center text-sm cursor-pointer"
-                        >
-                          {deletingSectionId === section._id ? (
-                            <SmallLoader size={13} />
-                          ) : (
-                            <ImBin />
-                          )}
-                        </span>
-                      </span>
-
-                    </div>
-
-                    {/* Expanded Content */}
-                    {expandedSection === section._id && (
-                      <div className="px-4 pb-4">
-
-                        {/* Lessons */}
-                        <div className="space-y-2">
-
-                          {lessonLoading ? (
-                            <div className="flex justify-center py-6">
-                              <SmallLoader size={20} />
-                            </div>
-                          ) : lessonError ? (
-                            <p className="text-sm text-red-500 py-4 ml-8">
-                              Unable to load lessons.
-                            </p>
-                          ) : lessonArr.length === 0 ? (
-                            <p className="text-sm text-neutral-400 ml-8 py-3">
-                              No lessons added yet.
-                            </p>
-                          ) : (
-                            lessonArr.map((lesson) => (
-                              <div
-                                key={lesson._id}
-                                className="ml-8 flex items-center justify-between bg-neutral-50 px-4 py-3 rounded-lg"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <MdPlayArrow className="text-neutral-400" />
-
-                                  <span
-                                    onClick={() =>
-                                      navigate(
-                                        `/courseBuilder/${courseId}/section/${section._id}/lesson/${lesson._id}`
-                                      )
-                                    }
-                                    className="text-sm font-medium cursor-pointer"
-                                  >
-                                    {lesson.lesson}
-                                  </span>
-                                </div>
-
-                                <span
-                                  className="flex gap-1"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  <span
-                                    onClick={() => {
-                                      if (isDeletingLesson) return
-                                      deleteLesson(section._id, lesson._id)
-                                    }}
-                                    className="bg-neutral-800 hover:scale-110 duration-200 ease-in transition-all border border-neutral-700 p-1 rounded-full text-white/80 flex items-center justify-center text-xs cursor-pointer"
-                                  >
-                                    {deletingLessonId === lesson._id ? (
-                                      <SmallLoader size={12} />
-                                    ) : (
-                                      <ImBin />
-                                    )}
-                                  </span>
-                                </span>
-                              </div>
-                            ))
-                          )}
-
-                        </div>
-
-                        {/* Add Lesson Form */}
-                        {activeSection === section._id && (
-                        <AddLessonForm  lesson={lesson} setLesson={setLesson}  onSave={() => handleLesson(section._id)} isLoading={isCreatingLesson} />
-                        )}
-
-                        {/* Add Lesson Button */}
-                        <button
-                          onClick={() => {
-                            setActiveSection(
-                              activeSection === section._id
-                                ? null
-                                : section._id
-                            )
-                            setLesson('')
-                          }}
-                          disabled={isCreatingLesson}
-                          className="ml-8 mt-4 text-blue-600 hover:text-blue-700 text-sm font-medium disabled:opacity-50"
-                        >
-                          + Add Lesson
-                        </button>
-
-                      </div>
-                    )}
-
-                  </div>
+<SectionItem key={section._id}  section={section} expandedSection={expandedSection} editingSection={editingSection} title={title} setTitle={setTitle}onToggle={handleExpandedSection}onStartEdit={(section) => {setEditingSection(section._id)
+      setTitle(section.title)
+    }} onCancelEdit={() => {setEditingSection(null) 
+      setTitle('') }} onEdit={editSection} onDelete={handleDelete} isEditingSection={isEditingSection} isDeletingSection={isDeletingSection}
+  deletingSectionId={deletingSectionId} lessonArr={lessonArr} lessonLoading={lessonLoading} lessonError={lessonError} deletingLessonId={deletingLessonId} onDeleteLesson={(lessonId) => deleteLesson(section._id, lessonId)}  onOpenLesson={(item) => { navigate(`/courseBuilder/${courseId}/section/${section._id}/lesson/${item._id}`) }} activeSection={activeSection} lesson={lesson} setLesson={setLesson}onAddLesson={handleLesson} isCreatingLesson={isCreatingLesson} onToggleAddLesson={(sectionId) => { setActiveSection(activeSection === sectionId ? null : sectionId)
+     setLesson('')
+    }} />
                 ))}
 
               </div>
