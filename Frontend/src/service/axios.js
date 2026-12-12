@@ -1,6 +1,6 @@
  import axios from "axios"
 import { toast } from "sonner"
- const api = axios.create({
+ export const api = axios.create({
 baseURL:import.meta.env.VITE_BACKEND_URL,
   withCredentials: true,
  })
