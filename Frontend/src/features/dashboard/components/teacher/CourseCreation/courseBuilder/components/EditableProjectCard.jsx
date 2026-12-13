@@ -6,6 +6,7 @@ import { FiTrendingUp, FiEdit2, FiCheck, FiX } from 'react-icons/fi'
 import { PiBookDuotone } from 'react-icons/pi'
 import { formatTime } from '../../../../../../../utils/formatDuration'
 import { toast } from 'sonner'
+import { useCourseUpdate } from '../hooks/hook'
 
 const EditableProjectCard = ({
   className = '',
@@ -18,7 +19,7 @@ const EditableProjectCard = ({
   const [draftValue, setDraftValue] = useState('')
   const [imagePreview, setImagePreview] = useState('')
   const [selectedImage, setSelectedImage] = useState(null)
-
+const {mutate:courseUpdate}=useCourseUpdate()
   const fileInputRef = useRef(null)
 
   // Sync when course data loads or changes
