@@ -14,7 +14,8 @@ const EditableProjectCard = ({
   onCourseChange,
   onThumbnailChange
 }) => {
-  const [editedCourse, setEditedCourse] = useState(course || {})
+  const [formData,setFormData]=useState({title:course?.title,category:course?.category,desc:course?.desc,price:course?.price,thumbnail:course?.thumbnail
+})
   const [editingField, setEditingField] = useState(null)
   const [draftValue, setDraftValue] = useState('')
   const [imagePreview, setImagePreview] = useState('')
@@ -22,10 +23,6 @@ const EditableProjectCard = ({
 const {mutate:courseUpdate}=useCourseUpdate()
   const fileInputRef = useRef(null)
 
-  // Sync when course data loads or changes
-  useEffect(() => {
-    setEditedCourse(course || {})
-  }, [course])
 
   // Clean up image preview URL
   useEffect(() => {
@@ -39,7 +36,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
   // Start editing a field
   const handleEdit = (field) => {
     setEditingField(field)
-    setDraftValue(editedCourse?.[field] ?? '')
+    setDraftValue(formData?.[field] ?? '')
   }
 
   // Save edited field locally
@@ -60,11 +57,11 @@ const {mutate:courseUpdate}=useCourseUpdate()
       : draftValue
 
     const updatedCourse = {
-      ...editedCourse,
+      ...formData,
       [field]: value
     }
 
-    setEditedCourse(updatedCourse)
+    setFormData(updatedCourse)
     onCourseChange?.(updatedCourse)
 
     setEditingField(null)
@@ -101,11 +98,11 @@ const {mutate:courseUpdate}=useCourseUpdate()
     setImagePreview(previewUrl)
 
     const updatedCourse = {
-      ...editedCourse,
+      ...formData,
       thumbnail: previewUrl
     }
 
-    setEditedCourse(updatedCourse)
+    setFormData(updatedCourse)
     onThumbnailChange?.(file)
     onCourseChange?.(updatedCourse)
     e.target.value = ''
@@ -179,9 +176,9 @@ const {mutate:courseUpdate}=useCourseUpdate()
       {/* Thumbnail */}
       <div className="relative group">
         <img
-          src={imagePreview || editedCourse?.thumbnail}
+          src={imagePreview || formData?.thumbnail}
           className="aspect-video w-full object-cover rounded-lg shadow-sm"
-          alt={editedCourse?.title || 'Course thumbnail'}
+          alt={formData?.title || 'Course thumbnail'}
         />
 
         <button
@@ -207,7 +204,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
         <span className="py-0.5 px-2 text-[10px] shadow bg-primary/80 backdrop-blur rounded-full absolute top-2 left-2 text-white font-body max-w-[90%]">
           {renderEditableField(
             'category',
-            editedCourse?.category,
+            formData?.category,
             'text-white',
             'text-white text-[10px]'
           )}
@@ -222,7 +219,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
           <div className="text-xs md:text-sm font-semibold leading-tight font-heading text-text">
             {renderEditableField(
               'title',
-              editedCourse?.title,
+              formData?.title,
               'w-full',
               'text-xs md:text-sm font-semibold'
             )}
@@ -231,7 +228,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
           <div className="text-[11px] font-body text-text-light">
             {renderEditableField(
               'desc',
-              editedCourse?.desc,
+              formData?.desc,
               'w-full',
               'text-[11px]'
             )}
@@ -243,23 +240,23 @@ const {mutate:courseUpdate}=useCourseUpdate()
 
           <span className="py-0.5 px-1.5 text-[10px] font-medium shadow-2xs font-body rounded-full capitalize bg-page text-text-light flex flex-row gap-1 items-center">
             <PiBookDuotone className="text-xs" />
-            {editedCourse?.sectionCount}
+            {course?.sectionCount}
           </span>
 
           <span className="py-0.5 px-1.5 text-[10px] font-medium shadow-2xs font-body rounded-full bg-page text-text-light flex flex-row gap-1 items-center">
             <CiClock1 className="text-xs" />
-            {formatTime(editedCourse?.duration)}
+            {formatTime(course?.duration)}
           </span>
 
           <span className="py-0.5 px-1.5 text-[10px] font-medium shadow-2xs rounded-full bg-accent text-white flex gap-1 items-center">
             <FiTrendingUp className="text-xs" />
-            {editedCourse?.difficulty}
+            {course?.difficulty}
           </span>
 
           <span className="py-0.5 px-1.5 text-[10px] font-medium shadow-2xs rounded-full flex gap-1 items-center text-yellow-600 bg-yellow-100">
             <FaStar className="text-xs" />
-            {editedCourse?.reviewCount > 0
-              ? `${editedCourse.averageRating.toFixed(1)} (${editedCourse.reviewCount})`
+            {course?.reviewCount > 0
+              ? `${course.averageRating.toFixed(1)} (${course.reviewCount})`
               : 'New'}
           </span>
         </div>
@@ -267,14 +264,14 @@ const {mutate:courseUpdate}=useCourseUpdate()
         {/* Instructor Details */}
         <div className="flex justify-start items-center gap-2 pt-1">
           <img
-            src={editedCourse?.thumbnail}
+            src={course?.thumbnail}
             className="object-cover w-6 h-6 rounded-full aspect-square"
             alt=""
           />
 
           <div className="flex flex-col justify-start items-start capitalize font-[outfit] leading-none">
             <span className="text-xs font-semibold text-text">
-              {editedCourse?.instructor?.firstName}
+              {course?.instructor?.firstName}
             </span>
             <span className="font-medium text-[10px] text-text-light">
               instructor
@@ -291,7 +288,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
                 <span className="text-sm">₹</span>
                 {renderEditableField(
                   'price',
-                  editedCourse?.price,
+                  formData?.price,
                   'w-full',
                   'text-sm'
                 )}
@@ -299,9 +296,9 @@ const {mutate:courseUpdate}=useCourseUpdate()
             ) : (
               <div className="flex items-center gap-1">
                 <span>
-                  {editedCourse?.price === 0
+                  {course?.price === 0
                     ? 'Free'
-                    : `₹${editedCourse?.price}`}
+                    : `₹${course?.price}`}
                 </span>
                 <button
                   type="button"
@@ -316,7 +313,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
           </div>
 
           <span className="bg-accent font-heading text-white rounded-lg py-1.5 px-3.5 text-xs font-semibold shadow-xs">
-            {editedCourse?.price === 0 ? 'Enroll Now' : 'Buy Now'}
+            {course?.price === 0 ? 'Enroll Now' : 'Buy Now'}
           </span>
         </div>
       </div>
