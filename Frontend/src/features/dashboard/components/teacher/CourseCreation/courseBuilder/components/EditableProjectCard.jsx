@@ -39,7 +39,7 @@ const {mutate:courseUpdate}=useCourseUpdate()
     setDraftValue(formData?.[field] ?? '')
   }
 
-  // Save edited field locally
+  // updates backend data
   const handleSave = (field) => {
     if (
       typeof draftValue === 'string' &&
@@ -61,7 +61,9 @@ const {mutate:courseUpdate}=useCourseUpdate()
       [field]: value
     }
 
+
     setFormData(updatedCourse)
+    courseUpdate({courseId:course._id,params:formData})
     onCourseChange?.(updatedCourse)
 
     setEditingField(null)
