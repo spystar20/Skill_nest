@@ -1,38 +1,23 @@
 
 import React, { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useAsyncError, useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
-
-import {
-  useCreateLesson,
-  useCreateSection,
-  useDeleteLesson,
-  useDeleteSection,
-  useEditSection,
-  usePublishCourse
-} from '@/features/courses/hooks/courseMutation'
-
-import {
-  useCourseById,
-  useLessons,
-  useSection
-} from '@/features/courses/hooks/useCourse'
-
+import { useCreateLesson,useCreateSection,useDeleteLesson,  useDeleteSection, useEditSection,usePublishCourse} from '@/features/courses/hooks/courseMutation'
+import {useCourseById,useLessons,useSection} from '@/features/courses/hooks/useCourse'
 import Loader from '@/Components/common/Loader'
 import SmallLoader from '@/Components/common/SmallLoader'
 import EditableProjectCard from '../components/EditableProjectCard'
 import { useAuth } from '@/context/AuthContext'
 import Header from '../components/Header'
-import AddSectionForm from '../components/AddSectionForm'
-
-import SectionItem from '../components/SectionItem'
 import Curriculum from '../components/Curriculum'
+import ShowPreview from '../components/ShowPreview'
 
 const CourseBuilder = () => {
   const { courseId } = useParams()
   const navigate = useNavigate()
   const { user } = useAuth()
   // Form states
+  const [preview,setPreview]=useState(false)
   const [title, setTitle] = useState('')
   const [lesson, setLesson] = useState('')
   const [editingSection, setEditingSection] = useState(null)
@@ -259,7 +244,7 @@ const CourseBuilder = () => {
 
       {/* Header */}
 
-      <Header title={course?.title} isPublishing={isPublishing} handleStatus={handleStatus} />
+      <Header title={course?.title} showPreview={()=>setPreview(true)} isPublishing={isPublishing} handleStatus={handleStatus} />
 
       {/* Main Layout */}
       <div className="grid grid-cols-12 gap-6">
@@ -323,6 +308,9 @@ const CourseBuilder = () => {
 />
         </div>
       </div>
+      {setPreview &&(
+        <ShowPreview course={course} onClose={()=>setPreview(close)}/>
+      )}
     </div>
   )
 }

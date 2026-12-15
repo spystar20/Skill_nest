@@ -9,7 +9,7 @@ export const router = express.Router()
 
 // courses
 router.get('/',optionalAuth,GetCourses)
-router.put('/update/:courseId',middleware,updateCourse)
+router.put('/update/:courseId',middleware,uploads.single('thumbnail'),updateCourse)
 router.get('/enrolled',middleware,EnrolledCourse)
 router.get('/category',optionalAuth,GetCourseCategories)
 router.post('/createNew',middleware,uploads.single("thumbnail"),CreateCoursse)

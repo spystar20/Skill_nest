@@ -6,12 +6,12 @@ import fs from 'fs'
 import Section from "../models/Teacher/Section.js"
 import Lesson from "../models/Teacher/Lesson.js"
 import { asyncHandler } from "../middleware/asyncHandler.middleware.js"
-import { diff } from "util"
 import Enrollment from "../models/Teacher/Enrollment.js"
 import userModel from "../models/user.model.js"
 import ReviewModel from "../models/Ecommerce/ReviewModel.js"
 import { createActivity } from "../services/activity.service.js"
 import mongoose from "mongoose"
+
 
 
 export const CreateCoursse = asyncHandler( async (req, res) => {
@@ -53,18 +53,29 @@ export const CreateCoursse = asyncHandler( async (req, res) => {
   
 })
 export const updateCourse = asyncHandler(async(req,res)=>{
-
-   const {title, desc, price, category,thumbnail}=req.body
-   if(!title || !desc  ||!price || !category||!thumbnail){
+   console.log('Content-Type:', req.headers['content-type'])
+console.log('Body:', req.body)
+console.log('File:', req.file)
+   const {title, desc, price, category}=req.body
+   if(!title || !desc  ||price===undefined|| price===null || !category){
       return res.status(400).json({message:'All fields are required'})
    }
    const priceType= Number(price) ===0? 'Free':'Paid'
    const courseId =req.params.courseId
    const userId =  req.user.UserID
-   console.log(req.file)
-const existingCourse = await Course.findOneAndUpdate({_id:courseId,instructor:userId},{
+
+const updatedData = {
    title,desc,price,category,priceType
-})
+}
+if(req.file){
+const result = await cloudinary.uploader.upload(req.file.path,{
+  folder: 'skillnest-courses', width: 1200,
+         height: 675,
+         crop: "fill"})
+         fs.unlinkSync(req.file.path)
+ updatedData.thumbnail = result.secure_url
+}
+const existingCourse = await Course.findOneAndUpdate({_id:courseId,instructor:userId},updatedData,{new:true,runValidators:true})
 if(!existingCourse){
    return res.status(404).json({message:'course not found'})
 }

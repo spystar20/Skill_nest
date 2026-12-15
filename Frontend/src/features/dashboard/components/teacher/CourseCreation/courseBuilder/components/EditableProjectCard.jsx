@@ -60,14 +60,25 @@ const {mutate:courseUpdate}=useCourseUpdate()
       ...formData,
       [field]: value
     }
-
-
-    setFormData(updatedCourse)
-    courseUpdate({courseId:course._id,params:formData})
-    onCourseChange?.(updatedCourse)
-
+const courseData = new FormData()
+courseData.append('title',updatedCourse.title)
+courseData.append('desc',updatedCourse.desc)
+courseData.append('price',updatedCourse.price)
+courseData.append('category',updatedCourse.category)   
+if(selectedImage){
+  courseData.append('thumbnail',selectedImage)
+}
+console.log([...courseData.entries()])
+    courseUpdate({courseId:course._id,params:courseData},{
+      onSuccess:(data)=>{
+        const savedData = data.updatedCourse
+        setFormData(savedData)
+        onCourseChange?.(savedData)
     setEditingField(null)
     setDraftValue('')
+
+      }
+    })
   }
 
   // Cancel editing

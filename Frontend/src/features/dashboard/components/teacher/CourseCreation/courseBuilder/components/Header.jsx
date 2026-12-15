@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const Header = ({title,handleStatus,isPublishing}) => {
+const Header = ({title,handleStatus,isPublishing,showPreview}) => {
     const navigate = useNavigate()
 
   return (
@@ -24,7 +24,7 @@ const Header = ({title,handleStatus,isPublishing}) => {
         </div>
 
         <div className="flex gap-3">
-          <button
+          <button onClick={showPreview}
             className="border px-4 py-2 rounded-lg"
           >
             Preview
