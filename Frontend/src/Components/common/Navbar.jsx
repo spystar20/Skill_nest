@@ -1,5 +1,5 @@
 import React from 'react'
-import { FaAngleDown,  FaRegUser,  } from "react-icons/fa";
+import { FaAngleDown,  FaAngleRight,  FaArrowRight,  FaBookOpen,  FaRegUser,  } from "react-icons/fa";
 import { GiNestBirds } from 'react-icons/gi';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
@@ -56,125 +56,90 @@ setUser(null)
 
         <ul class="flex justify-center gap-3 font-heading  items-center h-full text-lg ">
           <li className="cursor-pointer hover:bg-gradient-to-tr hover:from-[#95b1ee] hover:to-[#728ccd] rounded-full transition-all duration-300 hover:text-white hover:-translate-y-0.5 py-2 px-5 "><Link to="/">  Home</Link></li>
-          <li
-            className="relative"
-            onMouseEnter={() => setopen(true)}
-            onMouseLeave={() => setopen(false)}
+    <li
+  className="relative"
+  onMouseEnter={() => setopen(true)}
+  onMouseLeave={() => setopen(false)}
+>
+  <Link
+    to="/courses"
+    className="cursor-pointer px-5 py-2 rounded-full flex items-center gap-1
+    hover:bg-gradient-to-tr hover:from-[#95b1ee] hover:to-[#728ccd]
+    text-white/80 hover:text-white transition-all duration-300"
+  >
+    Courses
+    <FaAngleDown
+      className={`transition-transform duration-300 ${
+        open ? "rotate-180" : ""
+      }`}
+    />
+  </Link>
+
+  {open && (
+    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 z-[1000]">
+      <div className="w-[320px] rounded-2xl bg-gradient-to-br
+        from-[#141033] to-[#1d1850] border border-white/10
+        shadow-2xl shadow-black/40 p-5">
+
+        <h3 className="text-white text-lg font-semibold mb-1">
+          Explore SkillNest
+        </h3>
+
+        <p className="text-white/50 text-xs mb-4">
+          Find something new to learn.
+        </p>
+
+        <Link
+          to="/courses"
+          onClick={() => setopen(false)}
+          className="flex items-center justify-between p-3 rounded-xl
+          bg-white/10 hover:bg-white/20 transition-all group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-[#728ccd]/20">
+              <FaBookOpen className="text-[#AFC4FF] text-xl" />
+            </div>
+            <div>
+              <p className="text-white text-sm font-medium">
+                All Courses
+              </p>
+              <p className="text-white/50 text-xs">
+                Explore the entire catalog
+              </p>
+            </div>
+          </div>
+          <FaAngleDown className="text-white/50 -rotate-90
+            group-hover:translate-x-1 transition-all" />
+        </Link>
+
+        <div className="my-4 border-t border-white/10" />
+
+        <p className="text-white/50 text-xs uppercase tracking-wider mb-2">
+          Explore categories
+        </p>
+
+        {[
+          "Web Development",
+          "Backend Development",
+          "Design",
+        ].map((category) => (
+          <Link
+            key={category}
+            to={`/courses?category=${encodeURIComponent(category)}`}
+            onClick={() => setopen(false)}
+            className="flex items-center justify-between px-3 py-2.5
+            rounded-lg text-sm text-white/70
+            hover:text-white hover:bg-white/10 transition-all"
           >
-            <Link to="/courses" >
-              <div className="cursor-pointer  px-5 py-2 rounded-full flex items-center gap-1 hover:bg-gradient-to-tr hover:from-[#95b1ee] hover:to-[#728ccd] text-white/80 hover:text-white transition-all duration-300">
-                Courses
-                <FaAngleDown
-                  className={`transition-transform duration-300 mt-[2px] ${open ? "rotate-180" : ""
-                    }`}
-                />
-              </div>
-            </Link>
+            {category}
+            <FaAngleDown className="text-xs -rotate-90 opacity-50" />
+          </Link>
+        ))}
 
-            {open && (
-              <div
-                className="
-          absolute top-full left-1/2 -translate-x-1/2
-          w-[45vw]
-          rounded-2xl
-          bg-gradient-to-br from-[#141033] to-[#1d1850]
-          border border-white/10
-          shadow-2xl shadow-black/60
-          p-10
-          grid grid-cols-2 gap-12
-          z-1000
-          "
-              >
-                {/* LEFT COLUMN */}
-                <div className="flex flex-col gap-10">
-
-                  {/* Development */}
-                  <div className="group">
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Development
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">Web Development</li>
-                      <li className="hover:text-white transition">Mobile Development</li>
-                      <li className="hover:text-white transition">Game Development</li>
-                      <li className="hover:text-white transition">Programming Languages</li>
-                    </ul>
-                  </div>
-
-                  {/* Business */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Business
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">Entrepreneurship</li>
-                      <li className="hover:text-white transition">Marketing</li>
-                      <li className="hover:text-white transition">Finance & Accounting</li>
-                      <li className="hover:text-white transition">Management</li>
-                    </ul>
-                  </div>
-
-                  {/* Design */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Design
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">Graphic Design</li>
-                      <li className="hover:text-white transition">UI/UX Design</li>
-                      <li className="hover:text-white transition">Animation</li>
-                      <li className="hover:text-white transition">Interior Design</li>
-                    </ul>
-                  </div>
-
-                </div>
-
-                {/* RIGHT COLUMN */}
-                <div className="flex flex-col gap-10">
-
-                  {/* Data Science */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Data Science
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">Machine Learning</li>
-                      <li className="hover:text-white transition">Data Analysis</li>
-                      <li className="hover:text-white transition">AI & Deep Learning</li>
-                      <li className="hover:text-white transition">Statistics</li>
-                    </ul>
-                  </div>
-
-                  {/* Health */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Health & Fitness
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">Yoga</li>
-                      <li className="hover:text-white transition">Mental Health</li>
-                      <li className="hover:text-white transition">Nutrition</li>
-                      <li className="hover:text-white transition">Sports Training</li>
-                    </ul>
-                  </div>
-
-                  {/* Language */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      Language Learning
-                    </h3>
-                    <ul className="flex flex-col gap-2 text-white/60 text-sm">
-                      <li className="hover:text-white transition">English</li>
-                      <li className="hover:text-white transition">Spanish</li>
-                      <li className="hover:text-white transition">Korean</li>
-                      <li className="hover:text-white transition">Hindi / Regional</li>
-                    </ul>
-                  </div>
-
-                </div>
-              </div>
-            )}
-          </li>
+      </div>
+    </div>
+  )}
+</li>
           <li className="cursor-pointer hover:bg-gradient-to-tr hover:from-[#95b1ee] hover:to-[#728ccd] rounded-full transition-all duration-300 hover:text-white hover:-translate-y-0.5 py-2 px-5 ">About</li>
           <li className="cursor-pointer hover:bg-gradient-to-tr hover:from-[#95b1ee] hover:to-[#728ccd] rounded-full transition-all duration-300 hover:text-white hover:-translate-y-0.5 py-2 px-5 capitalize"><Link to='/teach'>{user?.role ==='teacher' ? 'teach on skillnest' : 'teacher dashboard'}</Link> </li>
         </ul>
