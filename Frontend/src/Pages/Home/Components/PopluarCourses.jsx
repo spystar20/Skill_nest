@@ -2,10 +2,10 @@
 import AutoScroll from 'embla-carousel-auto-scroll'
 import useEmblaCarousel from 'embla-carousel-react'
 import React, { useCallback, useEffect, useState } from 'react'
-import featureCourses from '@/features/teacher/data/course'
 import ProjectCard from '@/Components/common/ProjectCard'
+import { popularCourses } from '@/Courses/popularCourse'
 
-const PopluarCourses = () => {
+const PopluarCourses = ({popularCourses}) => {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: 'start' },
     [
@@ -51,7 +51,7 @@ const PopluarCourses = () => {
 
       <div className="embla overflow-hidden" ref={emblaRef}>
         <div className="embla__container flex gap-4 px-1 py-8 sm:px-2 md:py-10">
-          {featureCourses.map((course, index) => (
+          {popularCourses.map((course, index) => (
             <div
               className="embla__slide min-w-0 shrink-0 grow-0 basis-full sm:basis-[calc(50%-8px)] lg:basis-[calc(25%-12px)]"
               key={course?._id || index}

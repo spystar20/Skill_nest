@@ -308,8 +308,8 @@ const CourseBuilder = () => {
 />
         </div>
       </div>
-      {setPreview &&(
-        <ShowPreview course={course} onClose={()=>setPreview(close)}/>
+      {preview &&(
+        <ShowPreview course={course} onClose={()=>setPreview(false)}/>
       )}
     </div>
   )

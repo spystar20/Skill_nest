@@ -1,17 +1,16 @@
-import user from "../models/user.model.js"
-import TeacherSchema from "../models/Teacher/TeacherSchema.js"
-import Course from "../models/Teacher/Course.js"
-import cloudinary from "../utils/cloudinary.js"
+import user from "../../models/user.model.js"
+import TeacherSchema from "../../models/Teacher/TeacherSchema.js"
+import Course from "../../models/Teacher/Course.js"
+import cloudinary from "../../utils/cloudinary.js"
 import fs from 'fs'
-import Section from "../models/Teacher/Section.js"
-import Lesson from "../models/Teacher/Lesson.js"
-import { asyncHandler } from "../middleware/asyncHandler.middleware.js"
-import Enrollment from "../models/Teacher/Enrollment.js"
-import userModel from "../models/user.model.js"
-import ReviewModel from "../models/Ecommerce/ReviewModel.js"
-import { createActivity } from "../services/activity.service.js"
+import Section from "../../models/Teacher/Section.js"
+import Lesson from "../../models/Teacher/Lesson.js"
+import { asyncHandler } from "../../middleware/asyncHandler.middleware.js"
+import Enrollment from "../../models/Teacher/Enrollment.js"
+import userModel from "../../models/user.model.js"
+import ReviewModel from "../../models/Ecommerce/ReviewModel.js"
+import { createActivity } from "../../services/activity.service.js"
 import mongoose from "mongoose"
-
 
 
 export const CreateCoursse = asyncHandler( async (req, res) => {
@@ -100,79 +99,6 @@ await createActivity({courseId,type:"course-deleted",userId:course.instructor})
 return res.status(200).json({message:'course deleted successfully'})
 
 })
-export const CreateSection =asyncHandler( async (req, res) => {
-   
-      const { courseId } = req.params
-      const { title } = req.body
-      const course = await Course.findByIdAndUpdate(courseId,{ $set:{
-         updatedAt:Date.now()
-      },$inc:{
-         sectionCount:1
-      }})
-      if (!course) {
-         return res.status(404).json({ message: "course not found" })
-      }
-      const sectionCount = await Section.countDocuments({ course: courseId })
-      const sec = await Section.create({
-         title, course: courseId, order: sectionCount + 1
-      })
-     
-      await course.save()
-      await createActivity({userId:req.user.UserID,courseId,type:"section-created",metadeta:{
-         sectionId:sec._id
-      }})
-      return res.status(200).json({ message: 'section ceated', sec })
-
-
-})
-export const UpdateSection = asyncHandler(async(req,res)=>{
-  
-     const {sectionId} = req.params
-     const {title} = req.body
-     const section = await Section.findById(sectionId)
-     section.title= title
-     await section.save()
-     await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "section-updated",
-   metadata: {
-      sectionId: section._id
-   }
-})
-     return res.status(200).json({message:'section updated'})
-  
-})
-export const DeleteSection = asyncHandler(async(req,res)=>{
-  
-   const {sectionId} = req.params
-
-   const section = await Section.findByIdAndDelete(sectionId)
-  const lessonCount = await Lesson.countDocuments({section:sectionId})
-   const lesson = await Lesson.deleteMany({section:sectionId})
-   const course = await Course.findByIdAndUpdate(section.course,{
-   $inc:{
-      lessonCount:-lessonCount,sectionCount:-1
-   }
-   })
-   await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "section-deleted",
-   metadata: {
-      sectionId: section._id
-   }
-})
-   return res.status(200).json({message:'section deleted'})
-
-})
-export const getSection =asyncHandler( async (req, res) => {
-   
-      const { courseId } = req.params
-      const section = await Section.find({ course: courseId })
-      return res.status(200).json({ message: 'section sent', section })
-       
-})
 // for not enrolled students
 export const getCourseCurriculum=asyncHandler(async(req,res)=>{
    const {courseId}=req.params
@@ -212,246 +138,7 @@ const curriculum = await Promise.all(section.map(async (section)=>{
 }))
 return res.status(200).json({curriculum})
 })
-export const createLesson =asyncHandler( async (req, res) => {
-   
-      const { lesson } = req.body
-      const { sectionId } = req.params
-      const existingSection = await Section.findById(sectionId)
-      const course = await Course.findByIdAndUpdate(existingSection.course,{ $set:{
-         updatedAt:Date.now()
-      },$inc:{
-         lessonCount:1
-      }})
-      if (!existingSection) {
-         return res.status(404).json({ message: "section not found" })
-      }
-      const lessons = await Lesson.countDocuments({ section: sectionId })
-      const newLesson = await Lesson.create({
-         lesson, section:existingSection, order: lessons + 1
-      })
-   await createActivity({
-   userId: req.user.UserID,
-   courseId: existingSection.course,
-   type: "lesson-created",
-   metadata: {
-      lessonId: newLesson._id,
-      sectionId: existingSection._id
-   }
-})
-   return res.status(200).json({message:"lesson created ",newLesson})
-
-})
-export const deleteLesson = asyncHandler(async(req,res)=>{
-  
-      const {sectionId} = req.params
-const lesson = await Lesson.findOneAndDelete({section:sectionId})  
-const section =await Section.findById(sectionId)
-const course = await Course.findByIdAndUpdate(section.course,{
-   $inc:{
-      lessonCount:-1
-   }
-})
-if(!lesson){
-   return res.status(404).json({message:'lesson not found'})
-} 
-await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "lesson-deleted",
-   metadata: {
-      lessonId: lesson._id,
-      sectionId: section._id
-   }
-})
-return res.status(200).json({message:'lesson deleted successfully'})
-
-})
-export const getLesson =asyncHandler( async(req,res)=>{
-   
-      const {sectionId} = req.params
-const lessons = await Lesson.find({section:sectionId}).select('_id lesson order duration isPreview').sort({order:1})
-return res.status(200).json({lessons})
-
-})
-
-export const getLessonById = asyncHandler( async(req,res)=>{
-   const user = req.user.UserID
-   const existingUser = await userModel.findById(user)
-const {lessonId} = req.params
-const lesson = await Lesson.findById(lessonId)
-    if (!lesson) {
-        return res.status(404).json({
-            message: 'lesson not found'
-        })
-    }
-
-  const section = await Section.findById(lesson.section)
-      if (!section) {
-        return res.status(404).json({
-            message: 'section not found'
-        })
-    }
-  const course = await Course.findById(section.course)
-      if (!course) {
-        return res.status(404).json({
-            message: 'course not found'
-        })
-    }
-
-    if(existingUser.role === "teacher" && user.toString() === course.instructor.toString()){
-   return res.status(200).json({lesson})
-
-  }
-     if (lesson.isPreview === true) {
-        const previewLesson = {
-            ...lesson.toObject(),
-            resources: []
-        }
-
-        return res.status(200).json({
-            lesson: previewLesson
-        })
-    }
-  const enrollment = await Enrollment.findOne({userId:user,courseId:course._id})
-  if(!enrollment){
-   return res.status(403).json({message:'please enroll in this course'})
-  }
-return res.status(200).json({lesson})
- 
-})
-export const updateLesson =asyncHandler( async(req,res)=>{
-   
-const {lessonId} = req.params
-const {description,title} = req.body
-const lesson = await Lesson.findById(lessonId)
-
-if(!lesson){
-   return res.status(404).json({message:'lesson not found'})
-}
-    if(title !== lesson.title && title !==undefined){
-      lesson.title = title
-    }
-if(description !== undefined){
-lesson.description=description
-
-
-}
-if(req.file){
-const result = await cloudinary.uploader.upload(req.file.path,{
-   resource_type:'video',folder:'skillnest-courses/video'
-})
-const video =  result.secure_url
-lesson.videoUrl=video
- lesson.duration = Math.round(result.duration);
-
-
- fs.unlinkSync(req.file.path)
-
-}   
-
-await lesson.save()
-const allLesson = await Lesson.find({section:lesson.section})
-const totalDuration = Math.floor(allLesson.reduce((acc,curr)=>acc+(curr.duration || 0),0))
-const section = await Section.findByIdAndUpdate(lesson.section,{duration:totalDuration})
-const allSection = await Section.find({course:section.course})
-const totalsectionDuration =Math.floor( allSection.reduce((acc,curr)=>acc+(curr.duration || 0),0))
- 
-const course = await Course.findByIdAndUpdate(section.course,{duration:totalsectionDuration})
-await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "lesson-updated",
-   metadata: {
-      lessonId: lesson._id,
-      sectionId: section._id
-   }
-})
-return res.status(200).json({message:'lesson updated'})
- 
-})
-
-export const ResourceUpload =asyncHandler( async(req,res)=>{
-const {lessonId}= req.params
-const lesson = await Lesson.findById(lessonId)
-if(!lesson){
-   return res.status(404).json({message:'lesson not found'})
-}
-const titles = Array.isArray(req.body.title) ? req.body.title: [req.body.title]
-const resources = []
-if(req.body.type === 'pdf' || req.body.type === 'doc'){
-for (let i = 0; i < req.files.length; i++) {
-   const result = await cloudinary.uploader.upload(req.files[i].path,{
-   resource_type:'raw',folder:'skillnest-courses/pdf'
-}) 
-resources.push({
-   title:titles[i],url:result.secure_url,type:req.body.type
-})}
-   }
-   if(req.body.type !== 'pdf' && req.body.type !== 'doc'){
-    
-   resources.push({
-            title:req.body.title,url:req.body.url,type:req.body.type
-        
-   })
-
-   }
-   lesson.resources.push(...resources)
-
-await lesson.save()
-const section = await Section.findById(lesson.section)
-await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "resource-added",
-   metadata: {
-      lessonId: lesson._id
-   }
-})
-return res.status(200).json({message:"pdf uploaded",})
- 
-})
-export const DeleteResource = asyncHandler(async(req,res)=>{
-   
-const {lessonId,resourceId} = req.params
-
-const lesson = await Lesson.findById(lessonId)
-if(!lesson){
-return res.status(404).json({message:"lesson not found"})
-}
-lesson.resources = lesson.resources.filter((i)=> i._id.toString() !== resourceId)
-
-await lesson.save()
-const section = await Section.findById(lesson.section)
-
-await createActivity({
-   userId: req.user.UserID,
-   courseId: section.course,
-   type: "resource-deleted",
-   metadata: {
-      lessonId: lesson._id,
-      resourceId
-   }
-})
-return res.status(200).json({message:'pdf deleted'})
-
-})
-
-export const CourseSetting =asyncHandler( async(req,res)=>{
-
-
-      const {lessonId}= req.params
-      const lesson = await Lesson.findById(lessonId)
-      if(!lesson){
-         return res.status(404).json({message:'lesson not found'})
-      }
-    
-      lesson.isPreview = req.body.isPreview
-      await lesson.save()
-      return res.status(200).json({message:'settings updated',lesson})
-  
-})
 export const getCoursebyId =asyncHandler( async (req, res) => {
-  
       const { courseId } = req.params
       const userId = req.user?.UserID
       const course = await Course.findById(courseId).populate('instructor', "firstName lastName avatar Bio")
@@ -622,8 +309,7 @@ sortOptions.studentCount=-1
 
       }
 
-
-      const courses = await Course.aggregate([
+    const courses = await Course.aggregate([
          {
             $match:filter
          },{
@@ -665,4 +351,11 @@ await createActivity({
 })
 return res.status(200).json({message:'course status updated'})
 
+ })
+ export const getFeaturedCourse = asyncHandler(async(req,res)=>{
+   const featuredCourses = await Course.find({featured:true}).populate('instructor','firstName').sort({createdAt:-1}).limit(4)
+   if(!featuredCourses){
+      return res.status(404).json({message:'featured courses not found'})
+   }
+   return res.status(200).json({featuredCourses})
  })

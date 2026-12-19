@@ -1,14 +1,17 @@
 import express from 'express'
 import { middleware } from "../middleware/auth.middleware.js"
 import uploads from "../middleware/multer.js"
-import { getCoursebyId ,CreateCoursse, GetCourses, CreateSection, getSection, createLesson, getLesson, updateLesson, getLessonById, DeleteResource, CourseSetting, GetCoursesByTeacherId, UpdateCourseStatus, UpdateSection, DeleteSection, deleteLesson, DeleteCourse, ResourceUpload, GetCourseCategories, getCourseCurriculum, getEnrolledCurriculum, updateCourse,} from "../controller/controller.course.js"
+import { getCoursebyId ,CreateCoursse, GetCourses, GetCoursesByTeacherId, UpdateCourseStatus, DeleteCourse, GetCourseCategories, getCourseCurriculum, getEnrolledCurriculum, updateCourse, getFeaturedCourse,} from "../controller/course/controller.course.js"
 import { Enroll, EnrolledCourse, getCertificate, LastLesson, UpdateWatchedTime } from '../controller/EnrolledCourse.js'
 import { addItems, addWishlistItem, cartOrder, createOrder, fetchCartItems, fetchWishlist, removeItems, removeWishlistItem, verifyCart, verifyPayment } from '../controller/controller.payment.js'
 import { optionalAuth } from '../middleware/optionalAuth.middleware.js'
+import { CreateSection ,getSection,UpdateSection,DeleteSection} from '../controller/course/controller.section.js'
+import {createLesson, getLesson, updateLesson, getLessonById, DeleteResource,ResourceUpload,LessonSetting ,deleteLesson} from '../controller/course/controller.lesson.js'
 export const router = express.Router()
 
 // courses
 router.get('/',optionalAuth,GetCourses)
+router.get('/featured',optionalAuth,getFeaturedCourse)
 router.put('/update/:courseId',middleware,uploads.single('thumbnail'),updateCourse)
 router.get('/enrolled',middleware,EnrolledCourse)
 router.get('/category',optionalAuth,GetCourseCategories)
@@ -38,7 +41,7 @@ router.delete('/lesson/:sectionId/delete',middleware,deleteLesson)
 router.put('/lesson/:lessonId/resource-upload',uploads.array("resource"), middleware,ResourceUpload)
 router.delete('/lesson/:lessonId/resource/:resourceId/delete',middleware,DeleteResource)
 router.put('/lesson/:lessonId/update',uploads.single('video'),middleware,updateLesson)
-router.put('/lesson/:lessonId/setting',middleware,CourseSetting)
+router.put('/lesson/:lessonId/setting',middleware,LessonSetting)
 
 // ecommerce
 router.post('/payment/verify',middleware,verifyPayment)

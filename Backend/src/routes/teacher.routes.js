@@ -2,7 +2,7 @@ import express from "express"
 export const router = express.Router()
 import { becomeTeacher,updateTeacherProfile } from "../controller/controller.auth.js"
 import { middleware } from "../middleware/auth.middleware.js"
-import { GetCoursesByTeacherId } from "../controller/controller.course.js"
+import { GetCoursesByTeacherId } from "../controller/course/controller.course.js"
 import { getTeacherAnalytics, getTeacherStudents, teacherDashboardData } from "../controller/controller.dashboard.js"
 
 

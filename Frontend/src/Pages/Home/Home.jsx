@@ -5,7 +5,7 @@ import { TbBooks } from "react-icons/tb"
 import { GrCertificate } from "react-icons/gr"
 import { PiStudentFill } from "react-icons/pi"
 import { FaChalkboardTeacher } from "react-icons/fa"
-import { featureCourses } from '../../Courses/featuredCourse'
+// import { featureCourses } from '../../Courses/featuredCourse'
 import ProjectCard from '@/Components/common/ProjectCard'
 import { Link } from 'react-router-dom'
 import Testimonials from './Components/Testimonials'
@@ -14,8 +14,11 @@ import TrustedSections from './Components/TrustedSections'
 import PopluarCourses from './Components/PopluarCourses'
 import FeatureComponent from './Components/Features/FeatureComponent'
 import PromotionCard from './Components/PromotionCard'
+import { useFeaturedCourses } from '@/features/courses/hooks/useCourse'
 
 const Home = () => {
+  const {data:featuredData}=useFeaturedCourses()
+  const featuredCourses = featuredData?.featuredCourses
   const promotionData = [
     { id: 1, stat: '24K+', title: 'online courses', icon: TbBooks },
     { id: 2, stat: '60+', title: 'expert tutors', icon: FaChalkboardTeacher },
@@ -133,7 +136,7 @@ const Home = () => {
       <FeatureComponent />
 
       {/* Popular Courses */}
-      <PopluarCourses />
+      <PopluarCourses popularCourses={featuredCourses} />
 
       {/* Trusted By */}
       <TrustedSections />
@@ -158,20 +161,9 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:px-5 py-10">
-            {featureCourses.map((course, index) => (
+            {featuredCourses.map((course, index) => (
               <ProjectCard
-                img={course.img}
-                price={course.price}
-                key={index}
-                category={course.category}
-                course_desc={course.course_desc}
-                course_name={course.course_name}
-                chapters={course.chapters}
-                duration={course.duration}
-                level={course.level}
-                rating={course.rating}
-                instructor_img={course.instructor_img}
-                instructor_name={course.instructor_name}
+              course={course}
               />
             ))}
           </div>
