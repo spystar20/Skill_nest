@@ -10,22 +10,26 @@ const PopluarCourses = ({popularCourses}) => {
     { loop: true, align: 'start' },
     [
       AutoScroll({
-        speed: 0.3,
-        startDelay: 1000,
-        stopOnInteraction: true,
-        stopOnMouseEnter: true,
+          speed: 0.3,
+  startDelay: 500,
+  stopOnInteraction: false,
+  stopOnMouseEnter: true,
+  stopOnFocusIn: true,
       }),
     ]
   )
 
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [scrollSnaps, setScrollSnaps] = useState([])
+const scrollTo = useCallback(
+  (index) => {
+    if (!emblaApi) return
 
-  const scrollTo = useCallback(
-    (index) => emblaApi?.scrollTo(index),
-    [emblaApi]
-  )
-
+    emblaApi.plugins().autoScroll?.stop()
+    emblaApi.scrollTo(index)
+  },
+  [emblaApi]
+)
   useEffect(() => {
     if (!emblaApi) return
 

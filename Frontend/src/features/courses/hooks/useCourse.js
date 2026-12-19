@@ -1,10 +1,14 @@
-import {  fetchCategories, fetchCourseById, fetchCurriculum, fetchFeaturedCourses, fetchFilteredCourses, fetchLesson, fetchLessonById, fetchSection, fetchTeacherCourses, fetchUploadedResource } from "@/features/courses/api/CourseApi";
+import {  fetchCategories, fetchCourseById, fetchCurriculum, fetchFeaturedCourses, fetchFilteredCourses, fetchLesson, fetchLessonById, fetchPopularCourses, fetchSection, fetchTeacherCourses, fetchUploadedResource } from "@/features/courses/api/CourseApi";
 import { fetchEnrolledCurriculum } from "@/features/enrollment/api/EnrollmentApi";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 export const useFeaturedCourses = ()=>useQuery({
     queryKey:['featured-courses'],
     queryFn:()=>fetchFeaturedCourses()
+})
+export const usePopularCourses = ()=>useQuery({
+    queryKey:['popular-courses'],
+    queryFn:()=>fetchPopularCourses()
 })
 export const useFilteredCourse = (filters)=>useQuery({
     queryKey:['filteredCourses',filters],

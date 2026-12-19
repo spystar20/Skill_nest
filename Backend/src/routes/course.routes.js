@@ -1,7 +1,7 @@
 import express from 'express'
 import { middleware } from "../middleware/auth.middleware.js"
 import uploads from "../middleware/multer.js"
-import { getCoursebyId ,CreateCoursse, GetCourses, GetCoursesByTeacherId, UpdateCourseStatus, DeleteCourse, GetCourseCategories, getCourseCurriculum, getEnrolledCurriculum, updateCourse, getFeaturedCourse,} from "../controller/course/controller.course.js"
+import { getCoursebyId ,CreateCoursse, GetCourses, GetCoursesByTeacherId, UpdateCourseStatus, DeleteCourse, GetCourseCategories, getCourseCurriculum, getEnrolledCurriculum, updateCourse, getFeaturedCourse, getPopularCourse,} from "../controller/course/controller.course.js"
 import { Enroll, EnrolledCourse, getCertificate, LastLesson, UpdateWatchedTime } from '../controller/EnrolledCourse.js'
 import { addItems, addWishlistItem, cartOrder, createOrder, fetchCartItems, fetchWishlist, removeItems, removeWishlistItem, verifyCart, verifyPayment } from '../controller/controller.payment.js'
 import { optionalAuth } from '../middleware/optionalAuth.middleware.js'
@@ -12,6 +12,7 @@ export const router = express.Router()
 // courses
 router.get('/',optionalAuth,GetCourses)
 router.get('/featured',optionalAuth,getFeaturedCourse)
+router.get('/popular',optionalAuth,getPopularCourse)
 router.put('/update/:courseId',middleware,uploads.single('thumbnail'),updateCourse)
 router.get('/enrolled',middleware,EnrolledCourse)
 router.get('/category',optionalAuth,GetCourseCategories)

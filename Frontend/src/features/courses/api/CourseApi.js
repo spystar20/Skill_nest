@@ -3,6 +3,10 @@ export const fetchFeaturedCourses = async()=>{
     const res = await api.get('/course/featured')
     return res.data
 }
+export const fetchPopularCourses = async()=>{
+    const res = await api.get('/course/popular')
+    return res.data
+}
 // fetch teacher's courses
 export const fetchTeacherCourses = async (params) => {
     const res = await api.get('/teacher/dashboard/my-courses',{params})

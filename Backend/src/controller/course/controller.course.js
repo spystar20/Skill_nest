@@ -359,3 +359,33 @@ return res.status(200).json({message:'course status updated'})
    }
    return res.status(200).json({featuredCourses})
  })
+ export const getPopularCourse = asyncHandler(async(req,res)=>{
+   const popularCourses = await Course.aggregate([{
+      $lookup:{
+         from:'enrollments',foreignField:'courseId',localField:"_id",as:'enrollments'
+      }
+   },
+   {
+      $addFields:{
+         enrollmentCount:{
+            $size:'$enrollments'
+         }
+      }
+   }
+   ,{
+      $sort:{
+         enrollmentCount:-1
+      }
+   },{
+      $limit:8
+   },{
+      $project:{
+         enrollments:0
+      }
+   }])
+      return res.status(200).json({
+        success: true,
+        message: 'Popular courses fetched successfully',
+        popularCourses
+    })
+ }) 
